@@ -1,36 +1,72 @@
-# Drishti — Calm Eye Sanctuary
+<p align="center">
+  <img src="screenshots/banner.svg" alt="Drishti — Calm Eye Sanctuary" width="100%" />
+</p>
 
-**Drishti** is a zero-dependency, static web app designed for short, enjoyable post-study eye-care breaks on both desktop and mobile browsers. It has **no scores, no coins, no win/loss states, and no guilt** — just restorative 90-second guided exercises that break up long near-focus sessions within 50 cm.
+<p align="center">
+  <a href="https://nityant-singhal.github.io/drishti/"><img src="https://img.shields.io/badge/▶_Open_Sanctuary-7EC4A8?style=for-the-badge&logoColor=101514" alt="Open Sanctuary" /></a>
+  <img src="https://img.shields.io/badge/7_Guided_Exercises-18201E?style=for-the-badge" alt="7 Guided Exercises" />
+  <img src="https://img.shields.io/badge/Zero_Dependencies-18201E?style=for-the-badge" alt="Zero Dependencies" />
+  <img src="https://img.shields.io/badge/No_Scores_•_No_Guilt-18201E?style=for-the-badge" alt="No Scores No Guilt" />
+</p>
 
-**Live App:** https://nityant-singhal.github.io/drishti/
+<p align="center">
+  A calm, static web app for short, restorative <strong>90-second post-study eye-care breaks</strong> on desktop and mobile. No scores, no coins, no win/loss states — just gentle exercises to relax near-focus eye strain.
+</p>
 
-## Features
+---
 
-- **7 Guided Eye-Exercise Games** *(90s default, configurable to 60s / 90s / 120s)*:
-  1. **Horizon Shift** (`Far Focus` · `Eyes-Off`) — 20-20-20 distance reset alternating near anchors with far window gazes.
-  2. **Firefly Drift** (`Smooth Pursuit` · `Screen Follow`) — smoothly interpolated figure-8s, orbits, diagonals, vertical ribbons, and inward spirals.
-  3. **Lotus Blink** (`Dry-Eye Relief` · `Eyes-Off`) — full slow blinks, butterfly flutters, and breath-synced deep blinks synced to a blooming canvas lotus.
-  4. **Starlight Compass** (`Eye Agility` · `Screen Follow`) — gentle guided hops across 8 compass stars with pentatonic tone mapping.
-  5. **Depth Weaver** (`Focus Agility` · `Eyes-Off`) — near-mid-far accommodative rock across thumb (20 cm), screen glyph, and far distance (3–6+ m).
-  6. **Peripheral Bloom** (`Soft Gaze` · `Screen Follow`) — relaxed center gaze releasing tunnel-vision fatigue via blooming edge petals.
-  7. **Warm Palming** (`Deep Rest` · `Eyes Closed`) — warm cupped-palm darkness sanctuary with 4–6 breathing and singing bowl harmonics.
-- **4 Guided Routines + Custom Flow Builder** — seamlessly chains 2–5 games with 8-second breathing transitions (and a `Skip Wait` button).
-- **Pre-Game Cue Selector** — choose `Chimes + Voice`, `Chimes Only` (with tappable Tone Key preview for eyes-off games), or `Visual Only` (100% silent with 16 px peripheral edge-glow cues).
-- **Bulletproof Auto-Pause & Wake Lock** — tracks active time via `performance.now()` delta accumulation and instantly pauses, freezes the canvas, silences Web Speech/Audio, and releases Wake Lock whenever the tab switches, the window blurs, or the phone locks.
-- **Activity Journal & 12-Week Heatmap** — strictly local calendar dates (`drishti_state_v1` in `localStorage`), streaks, category balance chart, daily history log, and JSON Export/Import backup.
-- **3 Eye-Friendly Themes** — *Warm Forest Night* (default), *Deep Midnight* (OLED), and *Soft Paper* (warm cream).
+## Gallery
 
-## Keyboard Shortcuts (Desktop)
+<p align="center">
+  <img src="screenshots/drishti-home.png" alt="Drishti Home — Warm Forest Night Theme" width="96%" />
+  <br/><sub><strong>Play Sanctuary</strong> · Pre-game cue selector, featured quick break &amp; 7 guided exercises</sub>
+</p>
 
-| Key | Action |
-|-----|--------|
-| `Space` | Pause / Resume active session |
-| `M` | Toggle mute without leaving the session |
-| `Esc` | Exit session (offers Save & Exit after 20s) |
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="screenshots/drishti-exercise.png" alt="Drishti — Firefly Drift Live Guided Exercise" width="100%" />
+      <br/><sub><strong>Firefly Drift (Live Session)</strong> · Smooth pursuit animation &amp; calm guidance</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="screenshots/drishti-routines.png" alt="Drishti Routines & Custom Flow Builder" width="100%" />
+      <br/><sub><strong>Routines &amp; Custom Flows</strong> · Chain 2–5 exercises with breathing waits</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="screenshots/drishti-activity.png" alt="Drishti Activity Journal & 12-Week Heatmap" width="100%" />
+      <br/><sub><strong>Activity Journal</strong> · Local 12-week heatmap, streaks &amp; JSON backup</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="screenshots/drishti-settings.png" alt="Drishti Settings — Voice, Auto-Pause & JSON Backup" width="100%" />
+      <br/><sub><strong>Settings &amp; Portability</strong> · Voice pace, auto-pause, JSON backup &amp; care guide</sub>
+    </td>
+  </tr>
+</table>
 
-## Running Locally
+---
 
-Because Drishti uses native ES Modules (`<script type="module" src="./js/app.js">`), serve the root folder with any static server:
+## The 7 Guided Exercises *(60s / 90s / 120s)*
+
+| Exercise | Focus | Style | What You Do |
+| :--- | :--- | :--- | :--- |
+| **Horizon Shift** | Far Focus | Eyes-Off | 20-20-20 distance reset alternating near anchors with far window gazes |
+| **Firefly Drift** | Smooth Pursuit | Screen Follow | Follow figure-8s, orbits, diagonals, ribbons &amp; inward spirals |
+| **Lotus Blink** | Dry-Eye Relief | Eyes-Off | Full slow blinks, butterfly flutters &amp; breath-synced deep blinks |
+| **Starlight Compass** | Eye Agility | Screen Follow | Gentle guided hops across 8 compass stars with pentatonic chimes |
+| **Depth Weaver** | Focus Agility | Eyes-Off | Near-mid-far accommodative rock across thumb, screen &amp; far distance |
+| **Peripheral Bloom** | Soft Gaze | Screen Follow | Relaxed center gaze releasing tunnel-vision fatigue via edge petals |
+| **Warm Palming** | Deep Rest | Eyes Closed | Cupped-palm darkness sanctuary with 4–6 breathing &amp; singing bowls |
+
+---
+
+## Highlights & Controls
+
+- **3 Cue Modes** — `Chimes + Voice`, `Chimes Only` (with Tone Key preview), or silent `Visual Only` peripheral edge-glow cues.
+- **Auto-Pause & Wake Lock** — Pauses, freezes the canvas, silences Web Speech/Audio, and releases Wake Lock automatically when switching tabs or locking your phone.
+- **Shortcuts (Desktop)** — `Space` Pause/Resume · `M` Mute · `Esc` Exit session *(Save & Exit offered after 20s)*.
+- **Strictly Local** — Zero build step, zero npm packages, zero external CDNs; all progress lives in `localStorage` (`drishti_state_v1`) with JSON export/import.
 
 ```bash
 npx serve .
@@ -38,10 +74,8 @@ npx serve .
 python -m http.server 8000
 ```
 
-Zero build step, zero npm packages, zero external CDNs — all icons are inline SVG and all chimes are synthesized in real time using the Web Audio API.
-
-## Deployment
-
-Served directly from the `main` branch root (`/`) on GitHub Pages using relative `./` paths so it works seamlessly at `https://<username>.github.io/<repo-name>/`.
-
 > **Note:** Eye exercises help ease strain, dryness, and focusing stiffness — they do not replace professional eye exams, outdoor daylight breaks, or prescription care.
+
+---
+
+<p align="center"><sub>© 2026 <strong>Nityant Singhal</strong> · Served from <code>main</code> on GitHub Pages.</sub></p>
