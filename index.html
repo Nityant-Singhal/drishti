@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="warm-forest">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Drishti — calm, non-competitive 90-second guided eye exercises for post-study breaks. Auto-pauses when you switch tabs.">
+  <meta name="theme-color" content="#101514" id="meta-theme-color">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Drishti">
+  <title>Drishti — Calm Eye-Care Breaks</title>
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="apple-touch-icon" href="./icon.svg">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Desktop Top Navigation Bar (>= 769px) -->
+    <header class="desktop-nav" role="banner">
+      <div class="desktop-nav-inner">
+        <button class="brand-btn" data-nav="play" aria-label="Go to Play home">
+          <span class="brand-emblem" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none">
+              <path d="M20 5C25 11 27 16 27 20C27 24 25 29 20 35C15 29 13 24 13 20C13 16 15 11 20 5Z" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M4 20C9 12.5 14.5 9.5 20 9.5C25.5 9.5 31 12.5 36 20C31 27.5 25.5 30.5 20 30.5C14.5 30.5 9 27.5 4 20Z" fill="var(--bg)" stroke="var(--text)" stroke-width="1.9" stroke-linejoin="round"/>
+              <circle cx="20" cy="20" r="5.2" fill="var(--primary)"/>
+              <circle cx="20" cy="20" r="2.2" fill="var(--bg)"/>
+              <circle cx="21.6" cy="18.3" r="1.2" fill="var(--accent)"/>
+            </svg>
+          </span>
+          <span class="brand-wordmark">Drishti</span>
+        </button>
+
+        <nav class="nav-pill-group" role="tablist" aria-label="Main navigation">
+          <button class="nav-tab active" role="tab" aria-selected="true" data-tab="play">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="10,8.5 16,12 10,15.5" fill="currentColor" stroke="none"/></svg>
+            <span>Play</span>
+          </button>
+          <button class="nav-tab" role="tab" aria-selected="false" data-tab="routines">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M4 12h16M4 18h10"/><circle cx="19" cy="6" r="2"/><circle cx="19" cy="18" r="2"/></svg>
+            <span>Routines</span>
+          </button>
+          <button class="nav-tab" role="tab" aria-selected="false" data-tab="activity">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v3M16 2.5v3"/><rect x="7" y="13" width="3" height="3" rx="0.6" fill="currentColor" stroke="none"/><rect x="13" y="13" width="4" height="3" rx="0.6" fill="currentColor" stroke="none" opacity="0.5"/></svg>
+            <span>Activity</span>
+          </button>
+          <button class="nav-tab" role="tab" aria-selected="false" data-tab="settings">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+            <span>Settings</span>
+          </button>
+        </nav>
+
+        <div class="nav-today-slot" id="nav-today-pill-slot"></div>
+      </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="main-content" id="main-content">
+      <section class="tab-panel active" id="panel-play" role="tabpanel" aria-label="Play"></section>
+      <section class="tab-panel" id="panel-routines" role="tabpanel" aria-label="Routines"></section>
+      <section class="tab-panel" id="panel-activity" role="tabpanel" aria-label="Activity"></section>
+      <section class="tab-panel" id="panel-settings" role="tabpanel" aria-label="Settings and Guide"></section>
+    </main>
+
+    <!-- Mobile Fixed Bottom Tab Bar (<= 768px) -->
+    <nav class="mobile-nav" role="tablist" aria-label="Mobile navigation">
+      <button class="mobile-nav-tab active" role="tab" aria-selected="true" data-tab="play">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="10,8.5 16,12 10,15.5" fill="currentColor" stroke="none"/></svg>
+        <span>Play</span>
+      </button>
+      <button class="mobile-nav-tab" role="tab" aria-selected="false" data-tab="routines">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M4 12h16M4 18h10"/><circle cx="19" cy="6" r="2"/><circle cx="19" cy="18" r="2"/></svg>
+        <span>Routines</span>
+      </button>
+      <button class="mobile-nav-tab" role="tab" aria-selected="false" data-tab="activity">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v3M16 2.5v3"/><rect x="7" y="13" width="3" height="3" rx="0.6" fill="currentColor" stroke="none"/><rect x="13" y="13" width="4" height="3" rx="0.6" fill="currentColor" stroke="none" opacity="0.5"/></svg>
+        <span>Activity</span>
+      </button>
+      <button class="mobile-nav-tab" role="tab" aria-selected="false" data-tab="settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+        <span>Settings</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Full-Screen Active Game Overlay -->
+  <div class="game-overlay" id="game-overlay" hidden aria-modal="true" role="dialog" aria-label="Eye exercise session">
+    <canvas id="game-canvas"></canvas>
+
+    <!-- 16px Peripheral Edge-Glow Aura for Visual-Only Mode -->
+    <div class="edge-glow-aura" id="edge-glow-aura" data-glow="none" aria-hidden="true"></div>
+
+    <!-- Auto-Fading Minimal Top HUD -->
+    <div class="game-hud" id="game-hud">
+      <div class="hud-left">
+        <span class="hud-game-title" id="hud-game-title">Horizon Shift</span>
+        <span class="hud-phase-pill" id="hud-phase-pill">Ready</span>
+        <span class="hud-routine-badge" id="hud-routine-badge" hidden>1 / 3</span>
+      </div>
+
+      <div class="hud-right">
+        <span class="hud-timer" id="hud-timer" aria-live="off">01:30</span>
+        <button class="hud-icon-btn" id="hud-mute-btn" title="Toggle mute (M)" aria-label="Toggle mute">
+          <svg id="hud-mute-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+        </button>
+        <button class="hud-icon-btn" id="hud-pause-btn" title="Pause (Space)" aria-label="Pause session">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><line x1="8" y1="6" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="18"/></svg>
+        </button>
+        <button class="hud-icon-btn hud-exit-btn" id="hud-exit-btn" title="Exit (Esc)" aria-label="Exit session">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Dynamic Instruction Banner (Lower third, gentle & legible) -->
+    <div class="game-caption" id="game-caption">
+      <p class="game-caption-main" id="game-caption-main"></p>
+      <p class="game-caption-sub" id="game-caption-sub"></p>
+    </div>
+
+    <!-- Ready 3-2-1 Countdown Overlay -->
+    <div class="stage-modal" id="ready-overlay" hidden>
+      <div class="stage-modal-card ready-card">
+        <p class="ready-label" id="ready-label">Get comfortable</p>
+        <p class="ready-sub" id="ready-sub">Relax your shoulders &amp; jaw</p>
+        <div class="ready-number" id="ready-number">3</div>
+        <div class="ready-game-name" id="ready-game-name">Horizon Shift</div>
+      </div>
+    </div>
+
+    <!-- Pre-Round Tone Key Preview (Chimes Only + Eyes-Off Games) -->
+    <div class="stage-modal" id="tone-key-overlay" hidden>
+      <div class="stage-modal-card modal-card">
+        <span class="pill-badge badge-primary" id="tone-key-badge">Chimes Only</span>
+        <h2 class="modal-title" id="tone-key-title">Tone Guide</h2>
+        <p class="modal-desc" id="tone-key-desc">Tap each tone below so you can follow along smoothly without looking at the screen.</p>
+        <div class="tone-key-list" id="tone-key-list"></div>
+        <label class="checkbox-row tone-skip-row">
+          <input type="checkbox" id="tone-skip-checkbox">
+          <span>Skip preview next time</span>
+        </label>
+        <div class="modal-actions">
+          <button class="btn btn-primary" id="tone-key-begin-btn">Ready — Begin</button>
+          <button class="btn btn-ghost" id="tone-key-cancel-btn">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Frosted-Glass Paused Overlay -->
+    <div class="stage-modal paused-backdrop" id="paused-overlay" hidden>
+      <div class="stage-modal-card modal-card">
+        <span class="pill-badge badge-accent" id="paused-reason">Paused</span>
+        <h2 class="modal-title" id="paused-game-title">Session paused</h2>
+        <p class="modal-desc paused-progress" id="paused-progress">0:00 / 1:30 completed</p>
+        <p class="paused-note">Away time is never counted. Pick up right where you left off.</p>
+        <div class="modal-actions stacked">
+          <button class="btn btn-primary" id="paused-resume-btn">Resume Session</button>
+          <button class="btn btn-secondary" id="paused-finish-btn" hidden>Finish &amp; Save</button>
+          <button class="btn btn-ghost" id="paused-exit-btn">Exit</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Exit Confirmation (only when >= 20s logged so user can decide cleanly) -->
+    <div class="stage-modal paused-backdrop" id="exit-confirm-overlay" hidden>
+      <div class="stage-modal-card modal-card">
+        <h2 class="modal-title">Leave session?</h2>
+        <p class="modal-desc" id="exit-confirm-desc">You have practiced for 0:32 so far.</p>
+        <div class="modal-actions stacked">
+          <button class="btn btn-primary" id="exit-save-btn">Finish &amp; Save</button>
+          <button class="btn btn-secondary" id="exit-discard-btn">Exit Without Saving</button>
+          <button class="btn btn-ghost" id="exit-cancel-btn">Keep Going</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Routine 8-Second Breathing Transition -->
+    <div class="stage-modal" id="breather-overlay" hidden>
+      <div class="stage-modal-card modal-card breather-card">
+        <span class="pill-badge badge-primary" id="breather-progress">Up next · 2 of 3</span>
+        <div class="breather-ring-wrap">
+          <div class="breather-ring"></div>
+          <span class="breather-count" id="breather-count">8</span>
+        </div>
+        <h2 class="modal-title" id="breather-next-title">Horizon Shift</h2>
+        <p class="modal-desc" id="breather-next-desc">Take one slow breath and soften your gaze.</p>
+        <div class="modal-actions">
+          <button class="btn btn-secondary" id="breather-skip-btn">Skip Wait</button>
+          <button class="btn btn-ghost" id="breather-exit-btn">Finish Routine</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gentle Completion Card -->
+    <div class="stage-modal" id="complete-overlay" hidden>
+      <div class="stage-modal-card modal-card complete-card">
+        <div class="complete-emblem" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="32" r="28" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="1.5" stroke-opacity="0.45"/>
+            <path d="M18 32.5L27.5 42L46 23" stroke="var(--primary)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <span class="pill-badge badge-primary" id="complete-badge">Session Complete</span>
+        <h2 class="modal-title" id="complete-title">Well rested</h2>
+        <p class="modal-desc" id="complete-subtitle">Logged 1m 30s to your eye-care journal.</p>
+        <div class="complete-stats">
+          <div class="complete-stat">
+            <span class="complete-stat-value" id="complete-active-time">1m 30s</span>
+            <span class="complete-stat-label">Logged</span>
+          </div>
+          <div class="complete-stat">
+            <span class="complete-stat-value" id="complete-today-total">1.5 min</span>
+            <span class="complete-stat-label">Today</span>
+          </div>
+          <div class="complete-stat">
+            <span class="complete-stat-value" id="complete-streak">1 day</span>
+            <span class="complete-stat-label">Streak</span>
+          </div>
+        </div>
+        <div class="modal-actions stacked">
+          <button class="btn btn-primary" id="complete-next-btn">Next Recommended Game</button>
+          <div class="modal-actions-row">
+            <button class="btn btn-secondary" id="complete-replay-btn">Replay</button>
+            <button class="btn btn-ghost" id="complete-home-btn">Home</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Heatmap Hover / Tap Tooltip -->
+  <div class="heatmap-tooltip" id="heatmap-tooltip" role="tooltip" hidden></div>
+
+  <!-- Gentle Toast Notification -->
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Hidden file input for JSON import -->
+  <input type="file" id="import-file-input" accept="application/json,.json" hidden>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

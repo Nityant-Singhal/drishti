@@ -1,0 +1,19 @@
+{
+  "name": "Drishti — Calm Eye Sanctuary",
+  "short_name": "Drishti",
+  "description": "A calm, non-competitive 90-second guided eye-exercise app for post-study breaks on laptop and mobile.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#101514",
+  "theme_color": "#101514",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
